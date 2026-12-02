@@ -3,7 +3,11 @@ import random
 import turtle
 
 def mcGRIDdle(row_or_col):
-    row_or_col.append(range(0,2))
+    count = 0
+    while count < 6:
+        binary = random.randint(0,1)
+        row_or_col.append(binary)
+        count += 1
 
 def ROWsmary(*distance):
     for rows in distance:
@@ -27,6 +31,8 @@ def setup_screen():
     turtle.pensize(10)
     turtle.tracer(0)
     turtle.teleport(-300, 300)
+    turtle.exitonclick
+
 def generate_maze():
     global row_1
     row_1 = []
@@ -100,14 +106,38 @@ def draw_square():
     turtle.right(90)
 
 def draw_maze():
-    turtle.teleport(-300, 300)
+    turtle.teleport(-300, 220)
     ROWsmary(row_1)
-    turtle.teleport(-300,00)
+    turtle.teleport(-300,140)
     ROWsmary(row_2)
-    turtle.teleport(-300,0)
+    turtle.teleport(-300,60)
     ROWsmary(row_3)
-    turtle.teleport(-300,-100)
+    turtle.teleport(-300,-80)
     ROWsmary(row_4)
-    turtle.teleport(-300,-200)
+    turtle.teleport(-300,-160)
     ROWsmary(row_5)
+    turtle.teleport(-300, -220)
     ROWsmary(row_6)
+    turtle.right(90)
+    turtle.teleport(-220, 300)
+    COLUMNbia(column_1)
+    turtle.teleport(-140, 300)
+    COLUMNbia(column_2)
+    turtle.teleport(-60,300)
+    COLUMNbia(column_3)
+    turtle.teleport(80, 300)
+    COLUMNbia(column_4)
+    turtle.teleport(160, 300)
+    COLUMNbia(column_5)
+    turtle.teleport(220, 300)
+    COLUMNbia(column_6)
+
+def main():
+    setup_screen()
+    generate_maze()
+    set_path()
+    draw_square()
+    draw_maze()
+    turtle.update
+
+main()
