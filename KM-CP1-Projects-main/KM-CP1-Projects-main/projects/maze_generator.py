@@ -1,7 +1,8 @@
 #charles M: MAZE GENERATOR
 import random
 import turtle
-
+turtle.showturtle
+turtle.exitonclick
 def mcGRIDdle(row_or_col):
     count = 0
     while count < 6:
@@ -29,9 +30,7 @@ def COLUMNbia(*vertical):
 
 def setup_screen():
     turtle.pensize(10)
-    turtle.tracer(0)
     turtle.teleport(-300, 300)
-    turtle.exitonclick
 
 def generate_maze():
     global row_1
@@ -87,6 +86,7 @@ def set_path():
     column_6.insert(6, 0)
 
 def draw_square():
+    import turtle
     turtle.pendown
     turtle.forward(100)
     turtle.penup
@@ -107,30 +107,30 @@ def draw_square():
 
 def draw_maze():
     turtle.teleport(-300, 220)
-    ROWsmary(row_1)
+    ROWsmary(row_1[0:6])
     turtle.teleport(-300,140)
-    ROWsmary(row_2)
+    ROWsmary(row_2(0), row_2(1),row_2(2),row_2(3),row_2(4),row_2(5))
     turtle.teleport(-300,60)
-    ROWsmary(row_3)
+    ROWsmary(row_3(0), row_3(1),row_3(2),row_3(3),row_3(4),row_3(5))
     turtle.teleport(-300,-80)
-    ROWsmary(row_4)
+    ROWsmary(row_4(0), row_4(1),row_4(2),row_4(3),row_4(4),row_4(5))
     turtle.teleport(-300,-160)
-    ROWsmary(row_5)
+    ROWsmary(row_5(0), row_5(1),row_5(2),row_5(3),row_5(4),row_5(5))
     turtle.teleport(-300, -220)
-    ROWsmary(row_6)
+    ROWsmary(row_6(0), row_6(1),row_6(2),row_6(3),row_6(4),row_6(5))
     turtle.right(90)
     turtle.teleport(-220, 300)
-    COLUMNbia(column_1)
+    COLUMNbia(column_1[0],column_1(1),column_1(2),column_1(3),column_1(4),column_1(5),)
     turtle.teleport(-140, 300)
-    COLUMNbia(column_2)
+    COLUMNbia(column_2(0),column_2(1),column_2(2),column_2(3),column_2(4),column_2(5))
     turtle.teleport(-60,300)
-    COLUMNbia(column_3)
+    COLUMNbia(column_3(0),column_3(1),column_3(2),column_3(3),column_3(4),column_3(5))
     turtle.teleport(80, 300)
-    COLUMNbia(column_4)
+    COLUMNbia(column_4(0),column_4(1),column_4(2),column_4(3),column_4(4),column_4(5))
     turtle.teleport(160, 300)
-    COLUMNbia(column_5)
+    COLUMNbia(column_5(0),column_5(1),column_5(2),column_5(3),column_5(4),column_5(5))
     turtle.teleport(220, 300)
-    COLUMNbia(column_6)
+    COLUMNbia(column_6(0),column_6(1),column_6(2),column_6(3),column_6(4),column_6(5))
 
 def main():
     setup_screen()
@@ -138,6 +138,5 @@ def main():
     set_path()
     draw_square()
     draw_maze()
-    turtle.update
 
 main()
